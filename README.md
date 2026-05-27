@@ -2,6 +2,13 @@
 
 DeepShield AI is a production-style M.Tech final year project for deepfake forensics. It combines a modern React dashboard, FastAPI backend, JWT authentication, role-based admin controls, explainable AI reports, training scripts, evaluation tooling, Docker deployment, and research documentation.
 
+## Live Demo
+
+- Frontend demo: [https://frontend-three-rho-74.vercel.app](https://frontend-three-rho-74.vercel.app)
+- GitHub repository: [https://github.com/sudhir-boottttt/DeepShield-AI-boot.git](https://github.com/sudhir-boottttt/DeepShield-AI-boot.git)
+
+Note: the Vercel link hosts the React frontend. Run the FastAPI backend locally, or deploy the backend separately, for login, uploads, detection APIs, reports, and admin workflows.
+
 ## Folder Structure
 
 ```text
@@ -30,7 +37,14 @@ flowchart LR
   ML --> PDF["PDF Reports"]
 ```
 
-## Quick Start
+## Clone And Run Locally
+
+Clone the project:
+
+```bash
+git clone https://github.com/sudhir-boottttt/DeepShield-AI-boot.git
+cd DeepShield-AI-boot
+```
 
 Backend:
 
@@ -43,6 +57,18 @@ cp .env.example .env
 uvicorn app.main:app --reload
 ```
 
+Backend URL:
+
+```text
+http://127.0.0.1:8000
+```
+
+API docs:
+
+```text
+http://127.0.0.1:8000/docs
+```
+
 Frontend:
 
 ```bash
@@ -52,6 +78,12 @@ cp .env.example .env
 npm run dev
 ```
 
+Frontend URL:
+
+```text
+http://127.0.0.1:5173
+```
+
 Docker:
 
 ```bash
@@ -59,6 +91,14 @@ docker compose up --build
 ```
 
 The first registered user becomes `admin`; later users become `user`.
+
+Default local test account used during development:
+
+```text
+Email: admin@deepshield.ai
+Password: DeepShield@123
+Role: admin
+```
 
 ## Core Features
 
