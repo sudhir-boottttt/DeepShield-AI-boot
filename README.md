@@ -1,0 +1,94 @@
+# DeepShield AI
+
+DeepShield AI is a production-style M.Tech final year project for deepfake forensics. It combines a modern React dashboard, FastAPI backend, JWT authentication, role-based admin controls, explainable AI reports, training scripts, evaluation tooling, Docker deployment, and research documentation.
+
+## Folder Structure
+
+```text
+DeepShield AI
+├── backend/                 FastAPI API, auth, DB models, detection services
+├── frontend/                React + Vite cyber forensics console
+├── ml/                      Training, dataset, and evaluation scripts
+├── docs/                    Installation, API, deployment, research, PPT content
+├── diagrams/                Mermaid system architecture diagrams
+├── nginx/                   Production web server config
+├── postman/                 API testing collection
+├── sample_data/             Sample prediction/test placeholders
+├── storage/                 Uploads and generated PDF reports
+└── docker-compose.yml       Full stack local deployment
+```
+
+## System Architecture
+
+```mermaid
+flowchart LR
+  U["User"] --> FE["React + Vite"]
+  FE --> API["FastAPI REST API"]
+  API --> DB[("PostgreSQL")]
+  API --> ML["EfficientNet + CNN-LSTM Ensemble"]
+  ML --> XAI["Grad-CAM Heatmaps"]
+  ML --> PDF["PDF Reports"]
+```
+
+## Quick Start
+
+Backend:
+
+```bash
+cd backend
+python -m venv .venv
+source .venv/bin/activate
+pip install -r requirements.txt
+cp .env.example .env
+uvicorn app.main:app --reload
+```
+
+Frontend:
+
+```bash
+cd frontend
+npm install
+cp .env.example .env
+npm run dev
+```
+
+Docker:
+
+```bash
+docker compose up --build
+```
+
+The first registered user becomes `admin`; later users become `user`.
+
+## Core Features
+
+- JWT login/register and role-based access.
+- Secure media upload validation for `jpg`, `png`, `mp4`, `mov`, and `avi`.
+- Real/fake prediction with confidence scores and probability charts.
+- Frame-by-frame video analysis.
+- Grad-CAM-style heatmap generation for image explainability.
+- Upload history, analytics, model comparison metrics, and admin panel.
+- PDF report generation with prediction, confidence, timestamp, and frame analysis.
+- Research scripts for EfficientNet training, LSTM temporal modeling, ROC curves, and confusion matrices.
+
+## AI Model Notes
+
+The API ships with a deterministic detector facade so the full product runs immediately on a laptop. Replace `backend/app/ml/detector.py` with trained weights from:
+
+- `ml/training/train_image_model.py`
+- `ml/training/train_video_lstm.py`
+- `ml/evaluation/evaluate_models.py`
+
+The interface is intentionally stable: `analyze(media_path, media_type, output_dir)` returns prediction, confidence, probabilities, frame analysis, explanation, and heatmap path.
+
+## API Documentation
+
+Run the backend and open:
+
+- Swagger: `http://localhost:8000/docs`
+- ReDoc: `http://localhost:8000/redoc`
+- Postman collection: `postman/DeepShield_AI.postman_collection.json`
+
+## Defense Value
+
+This project is structured to demonstrate full-stack engineering, applied deep learning, explainable AI, security practices, deployment readiness, and research reporting in one cohesive portfolio system.

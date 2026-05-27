@@ -1,0 +1,44 @@
+{
+  "info": {
+    "name": "DeepShield AI API",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "item": [
+    {
+      "name": "Health",
+      "request": {"method": "GET", "url": "{{base_url}}/health"}
+    },
+    {
+      "name": "Register",
+      "request": {
+        "method": "POST",
+        "header": [{"key": "Content-Type", "value": "application/json"}],
+        "body": {"mode": "raw", "raw": "{\"name\":\"Admin\",\"email\":\"admin@deepshield.ai\",\"password\":\"DeepShield@123\"}"},
+        "url": "{{base_url}}/api/v1/auth/register"
+      }
+    },
+    {
+      "name": "Login",
+      "request": {
+        "method": "POST",
+        "header": [{"key": "Content-Type", "value": "application/json"}],
+        "body": {"mode": "raw", "raw": "{\"email\":\"admin@deepshield.ai\",\"password\":\"DeepShield@123\"}"},
+        "url": "{{base_url}}/api/v1/auth/login"
+      }
+    },
+    {
+      "name": "Upload Detection",
+      "request": {
+        "method": "POST",
+        "header": [{"key": "Authorization", "value": "Bearer {{token}}"}],
+        "body": {"mode": "formdata", "formdata": [{"key": "file", "type": "file", "src": []}]},
+        "url": "{{base_url}}/api/v1/detections"
+      }
+    },
+    {
+      "name": "Analytics Summary",
+      "request": {"method": "GET", "header": [{"key": "Authorization", "value": "Bearer {{token}}"}], "url": "{{base_url}}/api/v1/analytics/summary"}
+    }
+  ],
+  "variable": [{"key": "base_url", "value": "http://localhost:8000"}]
+}

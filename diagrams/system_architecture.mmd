@@ -1,0 +1,11 @@
+flowchart LR
+  U["User / Researcher"] --> FE["React + Vite Cyber Console"]
+  FE --> API["FastAPI REST API"]
+  API --> AUTH["JWT Auth + RBAC"]
+  API --> DB[("PostgreSQL")]
+  API --> STORE["Local / S3 Media Storage"]
+  API --> QUEUE["Redis / Celery Queue"]
+  QUEUE --> ML["EfficientNet + CNN-LSTM Ensemble"]
+  ML --> XAI["Grad-CAM Heatmaps"]
+  ML --> REPORT["PDF Report Generator"]
+  API --> ADMIN["Admin + Retraining Trigger"]

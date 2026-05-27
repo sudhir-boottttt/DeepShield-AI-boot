@@ -1,0 +1,37 @@
+# OS/editor
+.DS_Store
+.idea/
+.vscode/
+
+# Node/frontend
+frontend/node_modules/
+frontend/dist/
+frontend/.env
+
+# Python/backend
+backend/.venv/
+backend/__pycache__/
+backend/.env
+*.pyc
+__pycache__/
+.pytest_cache/
+
+# Local runtime data
+*.db
+*.sqlite
+storage/uploads/*
+storage/reports/*
+!storage/uploads/.gitkeep
+!storage/reports/.gitkeep
+
+# ML artifacts and large datasets
+artifacts/
+data/
+*.pt
+*.pth
+*.ckpt
+*.onnx
+
+# Logs
+*.log
+npm-debug.log*

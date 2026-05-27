@@ -1,0 +1,13 @@
+flowchart TD
+  A["Upload Image / Video"] --> B["Validate MIME, Size, Extension"]
+  B --> C["Face Detection: MTCNN / RetinaFace"]
+  C --> D["Frame Sampling + Alignment"]
+  D --> E["EfficientNet Feature Extractor"]
+  E --> F["LSTM Temporal Classifier"]
+  E --> G["Frame CNN Classifier"]
+  F --> H["Ensemble Calibration"]
+  G --> H
+  H --> I["Real/Fake Probability"]
+  H --> J["Grad-CAM Suspicious Regions"]
+  I --> K["Dashboard + PDF Report"]
+  J --> K
