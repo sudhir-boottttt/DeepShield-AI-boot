@@ -5,9 +5,10 @@ DeepShield AI is a production-style M.Tech final year project for deepfake foren
 ## Live Demo
 
 - Frontend demo: [https://frontend-three-rho-74.vercel.app](https://frontend-three-rho-74.vercel.app)
+- Backend API: [https://backend-kohl-psi-52.vercel.app](https://backend-kohl-psi-52.vercel.app)
 - GitHub repository: [https://github.com/sudhir-boottttt/DeepShield-AI-boot.git](https://github.com/sudhir-boottttt/DeepShield-AI-boot.git)
 
-Note: the Vercel link hosts the React frontend. Run the FastAPI backend locally, or deploy the backend separately, for login, uploads, detection APIs, reports, and admin workflows.
+Note: the frontend is hosted on Vercel. The backend is configured for Vercel serverless deployment using `/tmp` runtime storage and SQLite for demo use. For production, connect PostgreSQL and persistent object storage.
 
 ## Folder Structure
 
@@ -100,6 +101,30 @@ Password: DeepShield@123
 Role: admin
 ```
 
+## Deploy To Vercel
+
+Deploy backend API:
+
+```bash
+cd backend
+vercel deploy --prod --yes
+```
+
+Deploy frontend and point it at the hosted backend:
+
+```bash
+cd frontend
+vercel deploy --prod --yes --env VITE_API_URL=https://backend-kohl-psi-52.vercel.app/api/v1
+```
+
+The backend deployment exposes:
+
+```text
+https://backend-kohl-psi-52.vercel.app/health
+https://backend-kohl-psi-52.vercel.app/docs
+https://backend-kohl-psi-52.vercel.app/api/v1
+```
+
 ## Core Features
 
 - JWT login/register and role-based access.
@@ -118,6 +143,12 @@ The API ships with a deterministic detector facade so the full product runs imme
 - `ml/training/train_image_model.py`
 - `ml/training/train_video_lstm.py`
 - `ml/evaluation/evaluate_models.py`
+
+Install training dependencies separately:
+
+```bash
+pip install -r ml/requirements.txt
+```
 
 The interface is intentionally stable: `analyze(media_path, media_type, output_dir)` returns prediction, confidence, probabilities, frame analysis, explanation, and heatmap path.
 
